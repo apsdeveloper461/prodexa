@@ -153,13 +153,7 @@ export default function HomePage() {
               >
                 Reviews
               </motion.a>
-              <motion.a
-                href="#pricing"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-                whileHover={{ y: -2 }}
-              >
-                Pricing
-              </motion.a>
+             
               <ThemeToggle />
               <motion.div whileHover="hover" initial="rest">
                 <Button variant="outline" size="sm">
