@@ -22,6 +22,8 @@ import {
 import { ThemeToggle } from "@/components/theme-toggle";
 import { motion, useScroll, useTransform, easeOut } from "framer-motion";
 import { useRef } from "react";
+import Link from "next/link";
+import { useTheme } from "next-themes";
 
 // Animation variants
 const fadeIn = {
@@ -62,6 +64,8 @@ const buttonHover = {
 
 export default function HomePage() {
   const containerRef = useRef(null);
+  const {theme} = useTheme();
+  console.log(theme)
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
@@ -126,18 +130,11 @@ export default function HomePage() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-2">
-              <motion.div
-                className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center"
-                whileHover={{ rotate: 360 }}
-                transition={{ duration: 0.5 }}
-              >
-                <span className="text-primary-foreground font-bold text-lg">
-                  P
-                </span>
-              </motion.div>
-              <span className="text-xl font-bold">Prodexa</span>
-            </div>
+            <Link href={'/'} className="flex items-center space-x-2">
+            
+              {/* <span className="text-xl font-bold">Prodexa</span> */}
+              <img src={theme == 'light' ? '/dark-logo.png' : '/light-logo.png'} alt="Prodexa Logo" className="w-32 h-auto" />
+            </Link>
             <div className="hidden md:flex items-center space-x-8">
               <motion.a
                 href="#features"
