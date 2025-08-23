@@ -13,11 +13,9 @@ import { registerSchema } from "@/validators/registerSchema";
 import { z } from "zod";
 import SocialAuth from "./social-auth";
 import { Loader2 } from "lucide-react";
+import SMLOGO from "../ui/sm-logo";
 
-export function RegisterForm({
-  className
-}: React.ComponentProps<"div">) {
-  const { theme } = useTheme();
+export function RegisterForm({ className }: React.ComponentProps<"div">) {
   const {
     register,
     handleSubmit,
@@ -52,57 +50,28 @@ export function RegisterForm({
           >
             <div className="flex flex-col gap-4">
               <div className="flex flex-col items-center text-center">
-                <img
-                  src={
-                    theme === "light"
-                      ? "/dark-logo-sm.png"
-                      : "/light-logo-sm.png"
-                  }
-                  className="size-10 rounded-lg mb-2"
-                  alt="Prodexa Logo"
-                />
+                <SMLOGO />
                 <h1 className="text-2xl font-bold">Create your account</h1>
                 <p className="text-muted-foreground text-balance">
                   Register to Prodexa
                 </p>
               </div>
               <div className="">
-                <div className="flex gap-3">
-                  <div className="flex-1 ">
-                    <Label htmlFor="firstName" className="p-1.5">
-                      First Name
-                    </Label>
-                    <Input
-                      id="firstName"
-                      type="text"
-                      placeholder="First Name"
-                      {...register("firstName")}
-                      aria-invalid={!!errors.firstName}
-                    />
-                    {errors.firstName && (
-                      <span className="text-xs text-red-500 ">
-                        {errors.firstName.message}
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex-1">
-                    <Label htmlFor="lastName" className="p-1.5">
-                      Last Name
-                    </Label>
-                    <Input
-                      id="lastName"
-                      type="text"
-                      placeholder="Last Name"
-                      {...register("lastName")}
-                      aria-invalid={!!errors.lastName}
-                    />
-                    {errors.lastName && (
-                      <span className="text-xs text-red-500">
-                        {errors.lastName.message}
-                      </span>
-                    )}
-                  </div>
-                </div>
+                <Label htmlFor="fullName" className="p-1.5">
+                  Full Name
+                </Label>
+                <Input
+                  id="fullName"
+                  type="text"
+                  placeholder="Full Name"
+                  {...register("fullName")}
+                  aria-invalid={!!errors.fullName}
+                />
+                {errors.fullName && (
+                  <span className="text-xs text-red-500 ">
+                    {errors.fullName.message}
+                  </span>
+                )}
               </div>
               <div className="">
                 <Label htmlFor="email" className="p-1.5">

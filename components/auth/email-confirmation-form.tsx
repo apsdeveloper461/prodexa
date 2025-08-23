@@ -9,7 +9,8 @@ import { Label } from "../ui/label";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import React, { useRef } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
+import SMLOGO from "../ui/sm-logo";
 
 const schema = z.object({
   code: z
@@ -29,13 +30,8 @@ export default function EmailConfirmationForm() {
     resolver: zodResolver(schema),
   });
 
-  const onSubmit = (data: FormData) => {
-    // handle confirmation
-    alert("Code submitted: " + data.code);
-  };
-
-  // Branding logo
-  const logoSrc = "/light-logo-sm.png";
+  // Loading state for submission
+  const [loading, setLoading] = React.useState(false);
 
   // 6 input fields for code
   const codeRefs = Array.from({ length: 6 }, () =>
@@ -43,6 +39,18 @@ export default function EmailConfirmationForm() {
   );
   const [codeArr, setCodeArr] = React.useState(["", "", "", "", "", ""]);
   const [submitted, setSubmitted] = React.useState(false);
+
+  // Resend timer state
+  const [resendTimer, setResendTimer] = React.useState(0);
+  const [resending, setResending] = React.useState(false);
+
+  React.useEffect(() => {
+    let timer: NodeJS.Timeout;
+    if (resendTimer > 0) {
+      timer = setTimeout(() => setResendTimer(resendTimer - 1), 1000);
+    }
+    return () => clearTimeout(timer);
+  }, [resendTimer]);
 
   const handleInput = (idx: number, e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value.replace(/[^A-Za-z0-9]/, "");
@@ -72,13 +80,25 @@ export default function EmailConfirmationForm() {
     }
   };
 
-  const handleSubmitCode = (e: React.FormEvent) => {
+  const handleSubmitCode = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
     const code = codeArr.join("");
     if (code.length === 6) {
+      setLoading(true);
+      // Simulate async submission
+      await new Promise((resolve) => setTimeout(resolve, 1200));
       alert("Code submitted: " + code);
+      setLoading(false);
     }
+  };
+
+  const handleResend = async () => {
+    setResending(true);
+    // Simulate resend request
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    setResendTimer(60);
+    setResending(false);
   };
 
   return (
@@ -100,11 +120,7 @@ export default function EmailConfirmationForm() {
           >
             <div className="flex flex-col gap-4">
               <div className="flex flex-col items-center text-center">
-                <img
-                  src={logoSrc}
-                  className="size-10 rounded-lg mb-2"
-                  alt="Prodexa Logo"
-                />
+                <SMLOGO />
                 <h1 className="text-2xl font-bold">Email Confirmation</h1>
                 <p className="text-muted-foreground text-balance">
                   Secure your account with email confirmation
@@ -142,16 +158,36 @@ export default function EmailConfirmationForm() {
                 <Button
                   type="submit"
                   className="w-full mt-2 flex items-center justify-center gap-2  font-bold"
+                  disabled={loading}
                 >
-                  Confirm
-                  <ArrowRight />
+                  {loading ? (
+                    <>
+                      <Loader2 className="animate-spin" />
+                      Submitting...
+                    </>
+                  ) : (
+                    "Confirm"
+                  )}
+                  {!loading && <ArrowRight />}
                 </Button>
               </motion.div>
               <div className="text-center text-sm">
                 Didn't receive a code?{" "}
-                <Link href="#" className="underline underline-offset-4">
-                  Resend
-                </Link>
+                <Button
+                  type="button"
+                  variant="link"
+                  className={`underline bg-transparent p-0 h-auto min-h-0 ${
+                    resendTimer > 0 ? "cursor-not-allowed" : "cusrsor-pointer"
+                  }`}
+                  onClick={handleResend}
+                  disabled={resendTimer > 0 || resending}
+                >
+                  {resendTimer > 0
+                    ? `Resend (${resendTimer})`
+                    : resending
+                    ? "Resending..."
+                    : "Resend"}
+                </Button>
               </div>
             </div>
           </motion.form>

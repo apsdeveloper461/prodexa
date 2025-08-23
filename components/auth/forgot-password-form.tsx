@@ -9,6 +9,9 @@ import { Label } from "../ui/label";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import SMLOGO from "../ui/sm-logo";
+import React from "react";
 
 const schema = z.object({
   email: z.string().email("Invalid email address"),
@@ -25,12 +28,15 @@ export default function ForgotPasswordForm() {
     resolver: zodResolver(schema),
   });
 
-  const onSubmit = (data: FormData) => {
-    // handle forgot password
+  const [loading, setLoading] = React.useState(false);
+  const onSubmit = async (data: FormData) => {
+    setLoading(true);
+    // Simulate async request
+    await new Promise((resolve) => setTimeout(resolve, 1200));
     alert("Password reset link sent to: " + data.email);
+    setLoading(false);
   };
 
-  const logoSrc = "/light-logo-sm.png";
   return (
     <motion.div
       initial={{ opacity: 0, y: 40 }}
@@ -50,11 +56,7 @@ export default function ForgotPasswordForm() {
           >
             <div className="flex flex-col gap-4">
               <div className="flex flex-col items-center text-center">
-                <img
-                  src={logoSrc}
-                  className="size-10 rounded-lg mb-2"
-                  alt="Prodexa Logo"
-                />
+                <SMLOGO />
                 <h1 className="text-2xl font-bold">Forgot Password</h1>
                 <p className="text-muted-foreground text-balance">
                   We'll help you reset your password
@@ -77,15 +79,23 @@ export default function ForgotPasswordForm() {
                 )}
               </div>
               <motion.div
-                whileHover={{ scale: 1.01}}
+                whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
               >
                 <Button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 mt-2  font-bold"
+                  className="w-full flex items-center justify-center gap-2 mt-2 font-bold"
+                  disabled={loading}
                 >
-                  Send Reset Link 
-                  <ArrowRight/>
+                  {loading ? (
+                    <>
+                      <Loader2 className="animate-spin" /> Sending...
+                    </>
+                  ) : (
+                    <>
+                      Send Reset Link <ArrowRight />
+                    </>
+                  )}
                 </Button>
               </motion.div>
               <div className="text-center text-sm">

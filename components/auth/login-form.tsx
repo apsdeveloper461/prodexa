@@ -13,11 +13,11 @@ import { z } from "zod";
 import SocialAuth from "./social-auth";
 import { Loader2 } from "lucide-react";
 import Link from "next/link";
+import SMLOGO from "../ui/sm-logo";
 
 export function LoginForm({
   className
 }: React.ComponentProps<"div">) {
-  const { theme } = useTheme();
   const {
     register,
     handleSubmit,
@@ -53,15 +53,7 @@ export function LoginForm({
           >
             <div className="flex flex-col gap-4">
               <div className="flex flex-col items-center text-center">
-                <img
-                  src={
-                    theme === "light"
-                      ? "/dark-logo-sm.png"
-                      : "/light-logo-sm.png"
-                  }
-                  className="size-10 rounded-lg mb-2"
-                  alt="Prodexa Logo"
-                />
+                <SMLOGO/>
                 <h1 className="text-2xl font-bold">Welcome back</h1>
                 <p className="text-muted-foreground text-balance">
                   Login to your Prodexa account

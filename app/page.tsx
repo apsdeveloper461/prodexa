@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { motion, useScroll, useTransform, easeOut } from "framer-motion";
-import { useRef } from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import AnimatedBackground from "@/components/ui/animated-background";
@@ -63,20 +63,20 @@ const buttonHover = {
 };
 
 export default function HomePage() {
+  const [logoURL, setLogoURL] = React.useState("/light-logo.png");
   const containerRef = useRef(null);
   const {theme} = useTheme();
-  console.log(theme)
+
+  React.useEffect(() => {
+    setLogoURL(theme === "dark" ? "/dark-logo.png" : "/light-logo.png");
+  }, [theme]);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
   });
 
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
-  const scale = useTransform(
-    scrollYProgress,
-    [0, 0.2, 0.8, 1],
-    [0.8, 1, 1, 0.8]
-  );
+ 
 
   return (
     <div
@@ -98,7 +98,7 @@ export default function HomePage() {
             <Link href={"/"} className="flex items-center space-x-2">
               {/* <span className="text-xl font-bold">Prodexa</span> */}
               <img
-                src={theme == "light" ? "/dark-logo.png" : "/light-logo.png"}
+                src={logoURL}
                 alt="Prodexa Logo"
                 className="w-32 h-auto"
               />
@@ -170,7 +170,7 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <motion.section
-        className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 relative"
+        className="pt-36 pb-20 px-4 sm:px-6 lg:px-8 relative"
         initial="hidden"
         animate="visible"
         variants={fadeIn}
@@ -462,7 +462,7 @@ export default function HomePage() {
             <div>
               <div className="flex items-center space-x-2 mb-4">
                 <img
-                  src={theme == "light" ? "/dark-logo.png" : "/light-logo.png"}
+                  src={logoURL}
                   alt="Prodexa Logo"
                   className="w-32 h-auto"
                 />

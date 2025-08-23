@@ -1,14 +1,14 @@
 import { z } from "zod";
 
 export const registerSchema = z.object({
-  firstName: z
+  fullName: z
     .string()
-    .min(1, "First name is required")
-    .max(32, "First name must be at most 32 characters"),
-  lastName: z
-    .string()
-    .min(1, "Last name is required")
-    .max(32, "Last name must be at most 32 characters"),
+    .min(3, "Full name must be at least 3 characters")
+    .max(32, "Full name must be at most 32 characters")
+    .regex(
+      /^[A-Za-z ]+$/,
+      "Full name can only contain alphabet characters and spaces"
+    ),
   email: z.string().email("Invalid email address"),
   password: z
     .string()

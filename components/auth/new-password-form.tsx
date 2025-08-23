@@ -8,10 +8,21 @@ import { Button } from "../ui/button";
 import { Label } from "../ui/label";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import SMLOGO from "../ui/sm-logo";
+import { Loader2 } from "lucide-react";
+import React from "react";
 
 const schema = z
   .object({
-    password: z.string().min(6, "Password must be at least 6 characters"),
+    password: z
+      .string()
+      .min(6, "Password must be at least 6 characters")
+      .regex(
+        /[!@#$%^&*(),.?":{}|<>]/,
+        "Password must contain at least one special character"
+      )
+      .regex(/[0-9]/, "Password must contain at least one number")
+      .regex(/[a-zA-Z]/, "Password must contain at least one alphabet"),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
@@ -30,12 +41,15 @@ export default function NewPasswordForm() {
     resolver: zodResolver(schema),
   });
 
-  const onSubmit = (data: FormData) => {
-    // handle new password set
+  const [loading, setLoading] = React.useState(false);
+  const onSubmit = async (data: FormData) => {
+    setLoading(true);
+    // Simulate async request
+    await new Promise((resolve) => setTimeout(resolve, 1200));
     alert("Password changed!");
+    setLoading(false);
   };
 
-  const logoSrc = "/light-logo-sm.png";
   return (
     <motion.div
       initial={{ opacity: 0, y: 40 }}
@@ -55,11 +69,7 @@ export default function NewPasswordForm() {
           >
             <div className="flex flex-col gap-4">
               <div className="flex flex-col items-center text-center">
-                <img
-                  src={logoSrc}
-                  className="size-10 rounded-lg mb-2"
-                  alt="Prodexa Logo"
-                />
+                <SMLOGO />
                 <h1 className="text-2xl font-bold">Set New Password</h1>
                 <p className="text-muted-foreground text-balance">
                   Set a strong password to protect your account
@@ -104,8 +114,15 @@ export default function NewPasswordForm() {
                 <Button
                   type="submit"
                   className="w-full flex items-center justify-center gap-2 mt-2 font-bold"
+                  disabled={loading}
                 >
-                  Set Password
+                  {loading ? (
+                    <>
+                      <Loader2 className="animate-spin" /> Setting...
+                    </>
+                  ) : (
+                    "Set Password"
+                  )}
                 </Button>
               </motion.div>
               <div className="text-center text-sm">
