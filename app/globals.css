@@ -219,7 +219,7 @@
     position: absolute;
     border-radius: 50%;
     z-index: -1 !important;
-  background: linear-gradient(45deg, color-mix(in srgb, var(--primary), transparent 50%), color-mix(in srgb, var(--accent), transparent 80%));
+  background: linear-gradient(45deg, color-mix(in srgb, var(--primary), transparent 60%), color-mix(in srgb, var(--accent), transparent 90%));
     filter: blur(40px);
     animation: float 15s ease-in-out infinite;
   }
@@ -243,7 +243,7 @@
   .floating-orb:nth-child(3) {
     width: 150px;
     height: 150px;
-    bottom: 5%;
+    bottom: 10%;
     left: 30%;
     animation-delay: -5s;
   }

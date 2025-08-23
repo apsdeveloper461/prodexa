@@ -89,12 +89,12 @@ export function LoginForm({
                   <Label htmlFor="password" className="p-2">
                     Password
                   </Label>
-                  <a
-                    href="#"
+                  <Link
+                    href="/forgot-password"
                     className="ml-auto text-sm underline-offset-2 hover:underline"
                   >
                     Forgot your password?
-                  </a>
+                  </Link>
                 </div>
                 <Input
                   id="password"
@@ -110,7 +110,7 @@ export function LoginForm({
                 )}
               </div>
               <motion.div
-                whileHover={{ scale: 1.04 }}
+                whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
               >
                 <Button
