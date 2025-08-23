@@ -54,7 +54,6 @@ const cardHover = {
 const buttonHover = {
   rest: {
     x: 0,
-    boxShadow: "0 4px 6px rgba(0, 0, 0, 0.05)",
   },
   hover: {
     x: 4,
@@ -138,35 +137,66 @@ export default function HomePage() {
                 className="w-32 h-auto"
               />
             </Link>
-            <div className="hidden md:flex items-center space-x-8">
-              <motion.a
-                href="#features"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-                whileHover={{ y: -2 }}
-              >
-                Features
-              </motion.a>
-              <motion.a
-                href="#testimonials"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-                whileHover={{ y: -2 }}
-              >
-                Reviews
-              </motion.a>
+            <div className="flex gap-8 max-[370px]:hidden">
+              <div className="hidden md:flex items-center space-x-8">
+                <motion.a
+                  href="#features"
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                  whileHover={{ y: -2 }}
+                >
+                  Features
+                </motion.a>
+                <motion.a
+                  href="#testimonials"
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                  whileHover={{ y: -2 }}
+                >
+                  Reviews
+                </motion.a>
 
-              <ThemeToggle />
+                {/* <ThemeToggle />
               <motion.div whileHover="hover" initial="rest">
-                <Button variant="outline" size="sm">
-                  Sign In
-                </Button>
+                <Link href="/login">
+                  <Button variant="outline" size="sm">
+                    Sign In
+                  </Button>
+                </Link>
               </motion.div>
               <motion.div
                 variants={buttonHover}
                 whileHover="hover"
                 initial="rest"
               >
-                <Button size="sm">Get Started</Button>
-              </motion.div>
+                <Link href="/register">
+                  <Button size="sm">
+                    Get Started
+                    <ArrowRight className="ml-1 h-5 w-5" />
+                  </Button>
+                </Link>
+              </motion.div> */}
+              </div>
+              <div className="flex  items-center space-x-4 ">
+                <ThemeToggle />
+                <motion.div whileHover="hover" initial="rest">
+                  <Link href="/login">
+                    <Button variant="outline" className="" size="sm">
+                      Sign In
+                    </Button>
+                  </Link>
+                </motion.div>
+                <motion.div
+                  variants={buttonHover}
+                  whileHover="hover"
+                  initial="rest"
+                >
+                  <Link href="/register">
+                    <Button size="sm" className="max-sm:hidden">
+                      Get Started
+                      <ArrowRight className="ml-1 h-5 w-5" />
+                    </Button>
+                  </Link>
+                </motion.div>
+              </div>
             </div>
           </div>
         </div>
@@ -217,19 +247,23 @@ export default function HomePage() {
               transition={{ duration: 0.7, delay: 0.6 }}
             >
               <motion.div
+                className="w-fit max-sm:mx-auto"
                 variants={buttonHover}
                 whileHover="hover"
                 initial="rest"
               >
-                <Button size="lg" className="text-lg px-8">
-                  Start Free
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
+                <Link href="/register">
+                  <Button size="lg" className="text-lg px-8">
+                    Start Free
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </Link>
               </motion.div>
               <motion.div
                 variants={buttonHover}
                 whileHover="hover"
                 initial="rest"
+                className="w-fit max-sm:mx-auto"
               >
                 <Button
                   variant="outline"

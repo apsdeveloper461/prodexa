@@ -1,0 +1,38 @@
+/* Glassmorphism utility class */
+.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Floating orb background elements */
+.floating-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(12px);
+  opacity: 0.5;
+  z-index: 0;
+}
+.orb-1 {
+  width: 180px;
+  height: 180px;
+  top: 10%;
+  left: 5%;
+  background: linear-gradient(135deg, #a5b4fc 0%, #fca5a5 100%);
+}
+.orb-2 {
+  width: 120px;
+  height: 120px;
+  top: 60%;
+  left: 80%;
+  background: linear-gradient(135deg, #fcd34d 0%, #6ee7b7 100%);
+}
+.orb-3 {
+  width: 140px;
+  height: 140px;
+  top: 40%;
+  left: 40%;
+  background: linear-gradient(135deg, #f472b6 0%, #60a5fa 100%);
+}
