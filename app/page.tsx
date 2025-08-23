@@ -130,10 +130,13 @@ export default function HomePage() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <Link href={'/'} className="flex items-center space-x-2">
-            
+            <Link href={"/"} className="flex items-center space-x-2">
               {/* <span className="text-xl font-bold">Prodexa</span> */}
-              <img src={theme == 'light' ? '/dark-logo.png' : '/light-logo.png'} alt="Prodexa Logo" className="w-32 h-auto" />
+              <img
+                src={theme == "light" ? "/dark-logo.png" : "/light-logo.png"}
+                alt="Prodexa Logo"
+                className="w-32 h-auto"
+              />
             </Link>
             <div className="hidden md:flex items-center space-x-8">
               <motion.a
@@ -150,7 +153,7 @@ export default function HomePage() {
               >
                 Reviews
               </motion.a>
-             
+
               <ThemeToggle />
               <motion.div whileHover="hover" initial="rest">
                 <Button variant="outline" size="sm">
@@ -296,7 +299,7 @@ export default function HomePage() {
               },
             ].map((feature, index) => (
               <motion.div
-              className="h-full cursor-pointer"
+                className="h-full cursor-pointer"
                 key={index}
                 variants={fadeIn}
                 whileHover="hover"
@@ -458,12 +461,11 @@ export default function HomePage() {
           <div className="grid md:grid-cols-4 gap-8">
             <div>
               <div className="flex items-center space-x-2 mb-4">
-                <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                  <span className="text-primary-foreground font-bold text-lg">
-                    P
-                  </span>
-                </div>
-                <span className="text-xl font-bold">Prodexa</span>
+                <img
+                  src={theme == "light" ? "/dark-logo.png" : "/light-logo.png"}
+                  alt="Prodexa Logo"
+                  className="w-32 h-auto"
+                />
               </div>
               <p className="text-muted-foreground">
                 The smart productivity platform designed for modern freelancers.
