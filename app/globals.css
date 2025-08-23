@@ -128,18 +128,17 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-  }
+  } /*
   body {
-    @apply bg-background text-foreground transition-colors duration-300;
+    @apply bg-background/20 text-foreground transition-colors duration-300;
   }
 
-  /* Added smooth theme transitions */
   .theme-transition * {
     transition:
       background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(
         --dur
       ) var(--ease), outline-color var(--dur) var(--ease);
-  }
+  } */
 }
 
 /* Added glassmorphism and animation utilities */
@@ -152,6 +151,7 @@
     border-radius: 1.5rem;
     box-shadow: var(--shadow);
   }
+  
 
   .glass-strong {
     background: rgba(var(--glass-bg));
@@ -218,14 +218,15 @@
   .floating-orb {
     position: absolute;
     border-radius: 50%;
-  background: linear-gradient(45deg, color-mix(in srgb, var(--primary), transparent 80%), color-mix(in srgb, var(--accent), transparent 90%));
+    z-index: -1 !important;
+  background: linear-gradient(45deg, color-mix(in srgb, var(--primary), transparent 50%), color-mix(in srgb, var(--accent), transparent 80%));
     filter: blur(40px);
-    animation: float 20s ease-in-out infinite;
+    animation: float 15s ease-in-out infinite;
   }
 
   .floating-orb:nth-child(1) {
-    width: 300px;
-    height: 300px;
+    width: 200px;
+    height: 200px;
     top: 10%;
     left: 10%;
     animation-delay: 0s;
@@ -242,8 +243,8 @@
   .floating-orb:nth-child(3) {
     width: 150px;
     height: 150px;
-    bottom: 20%;
-    left: 50%;
+    bottom: 5%;
+    left: 30%;
     animation-delay: -5s;
   }
 

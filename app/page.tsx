@@ -24,6 +24,7 @@ import { motion, useScroll, useTransform, easeOut } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
+import AnimatedBackground from "@/components/ui/animated-background";
 
 // Animation variants
 const fadeIn = {
@@ -79,46 +80,11 @@ export default function HomePage() {
 
   return (
     <div
-      className="min-h-screen bg-background text-foreground overflow-hidden"
+      className="min-h-screen  text-foreground overflow-hidden"
       ref={containerRef}
     >
       {/* Animated background elements */}
-      <motion.div
-        className="floating-orb orb-1"
-        animate={{
-          x: [0, 30, 0],
-          y: [0, 40, 0],
-        }}
-        transition={{
-          duration: 15,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-      />
-      <motion.div
-        className="floating-orb orb-2"
-        animate={{
-          x: [0, -20, 0],
-          y: [0, 30, 0],
-        }}
-        transition={{
-          duration: 12,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-      />
-      <motion.div
-        className="floating-orb orb-3"
-        animate={{
-          x: [0, 25, 0],
-          y: [0, -35, 0],
-        }}
-        transition={{
-          duration: 18,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-      />
+      <AnimatedBackground/>
 
       {/* Navigation */}
       <motion.nav
