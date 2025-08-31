@@ -12,6 +12,8 @@ import { ArrowRight } from "lucide-react";
 import { Loader2 } from "lucide-react";
 import SMLOGO from "../ui/sm-logo";
 import React from "react";
+import { Auth } from "@/lib/integration-services/auth";
+import { toast } from "sonner";
 
 const schema = z.object({
   email: z.string().email("Invalid email address"),
@@ -31,10 +33,22 @@ export default function ForgotPasswordForm() {
   const [loading, setLoading] = React.useState(false);
   const onSubmit = async (data: FormData) => {
     setLoading(true);
-    // Simulate async request
-    await new Promise((resolve) => setTimeout(resolve, 1200));
-    alert("Password reset link sent to: " + data.email);
-    setLoading(false);
+    try {
+      // Simulate async request
+      const res = await Auth.forgotPassword(data.email);
+      if(res.success){
+        toast.success(res.message);
+      }else{
+        toast.error(res.message, {
+          description: res.details?.toString() || "",
+        });
+      }
+    } catch (error) {
+      toast("An error occurred while sending the reset link.");
+    } finally {
+      setLoading(false);
+    }
+   
   };
 
   return (

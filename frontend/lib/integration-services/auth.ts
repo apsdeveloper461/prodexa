@@ -16,25 +16,11 @@ export class Auth {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
-    if (res.status === 201)
-      return {
-        success: true,
-        message: "Verification email sent.",
-      };
-    if (res.status === 409)
-      return {
-        success: false,
-        message: "Email already in use.",
-      };
-      const result = await res.json();
-      console.log(result)
-    if (res.status === 422)
-      return {
-        success: false,
-        message: "Validation error.",
-        details: result
-      };
-    return { success: false, message: result.message || "Unknown error." };
+    const result = await res.json();
+    console.log(result);
+
+    return result;
+
   }
 
   // Static login
@@ -49,52 +35,30 @@ export class Auth {
       body: JSON.stringify(data),
       credentials: "include",
     });
-    if (res.status === 200)
-      return {
-        success: true,
-        message: "Login successful."
-      };
-    if (res.status === 401)
-      return {
-        success: false,
-        message: "Invalid credentials."
-      };
-    if (res.status === 403)
-      return {
-        success: false,
-        message: "Email not verified. Verification link re-sent."
-      };
+  
       const result = await res.json();
       console.log(result);
-    if (res.status === 422)
-      return {
-        success: false,
-        message: "Validation error.",
-        details: result
-      };
-    return { success: false, message: result.message || "Unknown error." };
+    return result;
   }
 
-  // Static verifyEmail
-  static async verifyEmail(token: string, baseUrl?: string) {
-    const url = `${Auth.getBaseUrl(
-      baseUrl
-    )}/auth/verify-email?token=${encodeURIComponent(token)}`;
-    const res = await fetch(url);
-    if (res.status === 302)
-      return {
-        success: true,
-        message: "Redirecting to verified page.",
-        status: res.status,
-      };
-    if (res.status === 400)
-      return {
-        success: false,
-        message: "Invalid or expired token.",
-        status: res.status,
-      };
-    return { success: false, message: "Unknown error.", status: res.status };
-  }
+  // // Static verifyEmail
+  // static async verifyEmail(token: string, baseUrl?: string) {
+  //   const url = `${Auth.getBaseUrl(
+  //     baseUrl
+  //   )}/auth/verify-email?token=${encodeURIComponent(token)}`;
+  //   const res = await fetch(url);
+  //   if (res.status === 302)
+  //     return {
+  //       success: true,
+  //       message: "Redirecting to verified page."
+  //     };
+  //   if (res.status === 400)
+  //     return {
+  //       success: false,
+  //       message: "Invalid or expired token.",
+  //     };
+  //   return { success: false, message: "Unknown error." };
+  // }
 
   // Static forgotPassword
   static async forgotPassword(email: string, baseUrl?: string) {
@@ -104,20 +68,9 @@ export class Auth {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email }),
     });
-    if (res.status === 200)
-      return {
-        success: true,
-        message: "Password reset email sent.",
-        status: res.status,
-      };
-    if (res.status === 422)
-      return {
-        success: false,
-        message: "Validation error.",
-        details: await res.json(),
-        status: res.status,
-      };
-    return { success: false, message: "Unknown error.", status: res.status };
+    const result = await res.json();
+    console.log(result);
+    return result;
   }
 
   // Static resetPassword

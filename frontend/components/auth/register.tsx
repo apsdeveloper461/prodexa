@@ -38,18 +38,18 @@ export function RegisterForm({ className }: React.ComponentProps<"div">) {
 
     console.log("Registration successful: ", res);
     if(!res.success){
-      toast(res.message,{
-        description: res?.details || ""
+      toast.error("Registration failed", {
+        description: res.message|| ""
       });
       return;
     }else{
-      toast(res.message,{
-        description: res?.details || ""
+      toast.success("Registration successful", {
+        description: res.message || ""
       });
       // router.push(`/auth/email-confirmation`);
     }
    } catch (error) {
-    toast("Registration failed", {
+    toast.error("Registration failed", {
       description: "Please try again later."
     });
     console.error("Registration failed: ", error);
@@ -160,7 +160,7 @@ export function RegisterForm({ className }: React.ComponentProps<"div">) {
               <SocialAuth />
               <div className="text-center text-sm">
                 Already have an account?{" "}
-                <Link href="/login" className="underline underline-offset-4">
+                <Link href="/auth/login" className="underline underline-offset-4">
                   Login
                 </Link>
               </div>

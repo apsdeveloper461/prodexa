@@ -35,12 +35,14 @@ export function LoginForm({
     // Simulate API call with loading state
     try {
       const res = await Auth.login({ email: data.email, password: data.password });
-      toast.success(res.message,{
-        description: res?.details || ""
-      });
       if (res.success) {
         console.log("Login successful: ", res);
         router.push("/dashboard");
+        toast("Login successful");
+      }else{
+        toast.error("Login failed", {
+          description: res?.message || ""
+        });
       }
     } catch (error) {
       console.error("Login failed: ", error);
@@ -100,7 +102,7 @@ export function LoginForm({
                     Password
                   </Label>
                   <Link
-                    href="/forgot-password"
+                    href="/auth/forgot-password"
                     className="ml-auto text-sm underline-offset-2 hover:underline"
                   >
                     Forgot your password?
@@ -145,7 +147,7 @@ export function LoginForm({
               <SocialAuth />
               <div className="text-center text-sm">
                 Don&apos;t have an account?{" "}
-                <Link href="/register" className="underline underline-offset-4">
+                <Link href="/auth/register" className="underline underline-offset-4">
                   Sign up
                 </Link>
               </div>
