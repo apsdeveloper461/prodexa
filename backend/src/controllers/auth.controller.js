@@ -90,10 +90,10 @@ export async function login(req, res) {
 export async function verifyEmail(req, res) {
   try {
     const { token } = req.query;
-    if (!token) return fail(res, "Token missing", 400);
+    if (!token) return res.redirect(`${env.FRONTEND_URL}/auth/status/failure-verified`);
 
     const userId = await verifyEmailTokenAndConsume(token);
-    if (!userId) return fail(res, "Invalid or expired token", 400);
+    if (!userId) return res.redirect(`${env.FRONTEND_URL}/auth/status/failure-verified`);
 
     const user = await prisma.user.update({
       where: { id: userId },
@@ -103,7 +103,7 @@ export async function verifyEmail(req, res) {
     setAuthCookies(res, user);
     return res.redirect(`${env.FRONTEND_URL}/auth/status/verified`);
   } catch (e) {
-    return fail(res, e.message || "Server error", 500);
+    return res.redirect(`${env.FRONTEND_URL}/auth/status/failure-verified`);
   }
 }
 
