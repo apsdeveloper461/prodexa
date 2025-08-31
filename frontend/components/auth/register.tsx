@@ -14,6 +14,8 @@ import { z } from "zod";
 import SocialAuth from "./social-auth";
 import { Loader2 } from "lucide-react";
 import SMLOGO from "../ui/sm-logo";
+import auth from "@/lib/integration-services/auth";
+import { useRouter } from "next/navigation";
 
 export function RegisterForm({ className }: React.ComponentProps<"div">) {
   const {
@@ -24,11 +26,20 @@ export function RegisterForm({ className }: React.ComponentProps<"div">) {
     resolver: zodResolver(registerSchema),
     mode: "onTouched",
   });
+  const router=useRouter()
 
   const onSubmit = async (data: z.infer<typeof registerSchema>) => {
     // Simulate API call with loading state
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    console.log(data);
+   try {
+    const res=await auth.registerUser(data.fullName, data.email, data.password);
+    console.log("Registration successful: ", res);
+    router.push(`/auth/email-confirmation?email=${data.email}`);
+   } catch (error) {
+
+    alert("Registration failed");
+    console.error("Registration failed: ", error);
+   }
+    // console.log(data);
   };
 
   return (

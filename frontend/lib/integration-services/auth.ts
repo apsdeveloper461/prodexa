@@ -10,14 +10,14 @@ class AuthService {
   // Custom Email/Password Login
   async loginWithEmail(email: string, password: string) {
     try {
-      const response = await axios.post(`${API_BASE_URL}/auth/login`, {
-        email,
-        password,
-      });
-
-      if (response.data?.error) {
-        throw new Error(response.data.error);
-      }
+      // const response = await axios.post(`/api/auth/o/login`, {
+      //   email,
+      //   password,
+      // });
+      // console.log("Login response: ", response.data);
+      // if (response.data?.error) {
+      //   throw new Error(response.data.error);
+      // }
 
       // Handle NextAuth.js signIn
       const res = await signIn("credentials", {
@@ -25,7 +25,7 @@ class AuthService {
         password,
         redirect: false,
       });
-
+      
       if (res?.error) {
         throw new Error(res.error);
       }
@@ -68,7 +68,7 @@ class AuthService {
   // User Registration (Email + Password)
   async registerUser(fullName: string, email: string, password: string) {
     try {
-      const response = await axios.post(`${API_BASE_URL}/auth/register`, {
+      const response = await axios.post(`/api/register`, {
         fullName,
         email,
         password,

@@ -55,15 +55,6 @@ export const verificationEmail = (code: string) => `
       color: #888888;
       border-top: 1px solid #333333;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    @keyframes pulse {
-      0% { background-color: #111111; }
-      50% { background-color: #222222; }
-      100% { background-color: #111111; }
-    }
   </style>
 </head>
 <body>

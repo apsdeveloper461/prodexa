@@ -14,6 +14,7 @@ import SocialAuth from "./social-auth";
 import { Loader2 } from "lucide-react";
 import Link from "next/link";
 import SMLOGO from "../ui/sm-logo";
+import auth from "@/lib/integration-services/auth";
 
 export function LoginForm({
   className
@@ -29,7 +30,12 @@ export function LoginForm({
 
   const onSubmit = async (data: z.infer<typeof loginSchema>) => {
     // Simulate API call with loading state
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    try {
+      const res = await auth.loginWithEmail(data.email, data.password);
+      console.log("Login successful: ", res);
+    } catch (error) {
+      console.error("Login failed: ", error);
+    }
     console.log(data);
   };
 

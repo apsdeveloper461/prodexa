@@ -51,14 +51,22 @@ const generateConfirmationCode = () => {
   return Math.floor(100000 + Math.random() * 900000).toString();
 };
 
-export async function POST(req: NextApiRequest, res: NextApiResponse) {
+export async function POST(req: Request) {
   try {
-    const { fullName, email, password } = req.body;
+    const body = await req.json();
+    const { fullName, email, password } = body;
 
     // Check if user already exists
+    if (!email) {
+      return new Response(JSON.stringify({ message: "Email is required." }), {
+        status: 400,
+      });
+    }
     const existingUser = await prisma.user.findUnique({ where: { email } });
     if (existingUser) {
-      return res.status(400).json({ message: "User already exists." });
+      return new Response(JSON.stringify({ message: "User already exists." }), {
+        status: 400,
+      });
     }
 
     // Hash password
@@ -94,11 +102,17 @@ export async function POST(req: NextApiRequest, res: NextApiResponse) {
       html: verificationEmail(confirmationCode),
     });
 
-    res.status(200).json({ message: "Confirmation code sent." });
+    return new Response(
+      JSON.stringify({ message: "Confirmation code sent." }),
+      { status: 200 }
+    );
   } catch (error) {
     console.error(error);
-    res
-      .status(500)
-      .json({ message: "Something went wrong. Please try again later." });
+    return new Response(
+      JSON.stringify({
+        message: "Something went wrong. Please try again later.",
+      }),
+      { status: 500 }
+    );
   }
 }

@@ -50,7 +50,7 @@ declare module "next-auth" {
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
   port: parseInt(process.env.SMTP_PORT as string),
-  secure: true,
+  // secure: true,
   auth: {
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
@@ -62,7 +62,7 @@ const generateConfirmationCode = () => {
   return Math.floor(100000 + Math.random() * 900000).toString();
 };
 
-export default NextAuth({
+const handler = NextAuth({
   providers: [
     // Google OAuth provider
     GoogleProvider({
@@ -76,62 +76,39 @@ export default NextAuth({
       clientSecret: process.env.GITHUB_CLIENT_SECRET as string,
     }),
 
-    // Custom CredentialsProvider for email/password login
-    CredentialsProvider({
-      name: "Credentials",
-      credentials: {
-        email: { label: "Email", type: "email" },
-        password: { label: "Password", type: "password" },
-      },
-      async authorize(credentials) {
-        const { email, password } = credentials!;
-
-        // Find the user by email in the database
-        const user = await prisma.user.findUnique({ where: { email } });
-        if (!user) {
-          return null;
-        }
-
-        // Check if the user's email is verified
-        if (!user.emailVerified) {
-          // Generate a new confirmation code and expiration time (15 minutes)
-          const confirmationCode = generateConfirmationCode();
-          const expiresAt = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes expiration
-
-          // Store confirmation code in the database
-          await prisma.confirmationCode.create({
-            data: {
-              code: confirmationCode,
-              userId: user.id,
-              expiresAt,
-            },
-          });
-
-          // Send the confirmation code via email
-          await transporter.sendMail({
-            from: "no-reply@prodexa.com",
-            to: email,
-            subject: "Confirm your email",
-            html: verificationEmail(confirmationCode),
-          });
-
-          // Reject login attempt and inform the user to verify email
-          throw new Error("Email not verified. Please check your inbox.");
-        }
-
-        // Check password validity
-        const isValid = await bcrypt.compare(password, user.password);
-        if (!isValid) {
-          return null;
-        }
-
-        return user;
-      },
-    }),
+    // ...removed custom CredentialsProvider for email/password login...
   ],
 
   // Use Prisma Adapter for integrating with Prisma ORM
   adapter: PrismaAdapter(prisma),
+  // Custom cookie settings to fix state cookie issue in development
+  cookies: {
+    sessionToken: {
+      name: `next-auth.session-token`,
+      options: {
+        httpOnly: true,
+        sameSite: "lax",
+        path: "/",
+        secure: process.env.NODE_ENV === "production", // false for local dev
+      },
+    },
+    callbackUrl: {
+      name: `next-auth.callback-url`,
+      options: {
+        sameSite: "lax",
+        path: "/",
+        secure: process.env.NODE_ENV === "production",
+      },
+    },
+    state: {
+      name: `next-auth.state-token`,
+      options: {
+        sameSite: "lax",
+        path: "/",
+        secure: process.env.NODE_ENV === "production",
+      },
+    },
+  },
 
   // Session management using JWT
   session: {
@@ -161,3 +138,5 @@ export default NextAuth({
     signIn: "/auth/login", // Redirect to a custom login page
   },
 });
+
+export { handler as GET, handler as POST };
