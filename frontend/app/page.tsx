@@ -144,7 +144,7 @@ export default function HomePage() {
               <div className="flex  items-center space-x-4 ">
                 <ThemeToggle />
                 <motion.div whileHover="hover" initial="rest">
-                  <Link href="/login">
+                  <Link href="/auth/login">
                     <Button variant="outline" className="" size="sm">
                       Sign In
                     </Button>
@@ -155,7 +155,7 @@ export default function HomePage() {
                   whileHover="hover"
                   initial="rest"
                 >
-                  <Link href="/register">
+                  <Link href="/auth/register">
                     <Button size="sm" className="max-sm:hidden">
                       Get Started
                       <ArrowRight className="ml-1 h-5 w-5" />
@@ -218,7 +218,7 @@ export default function HomePage() {
                 whileHover="hover"
                 initial="rest"
               >
-                <Link href="/register">
+                <Link href="/auth/register">
                   <Button size="lg" className="text-lg px-8">
                     Start Free
                     <ArrowRight className="ml-2 h-5 w-5" />
