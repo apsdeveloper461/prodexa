@@ -41,3 +41,9 @@ export const resetSchema = yup.object({
     .matches(/[A-Za-z]/, "Password must contain letters")
     .required("New password is required"),
 });
+
+
+export const profileUpdateSchema = yup.object({
+  fullName: yup.string().trim().max(120).optional(),
+  avatarUrl: yup.string().url("Invalid URL").optional(),
+});

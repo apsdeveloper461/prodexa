@@ -10,6 +10,7 @@ import {
   verifyPasswordResetTokenAndConsume,
 } from "../utils/tokens.js";
 import { ok, fail } from "../utils/respond.js";
+import { uploadBufferToCloudinary } from "../utils/cloudinaryUpload.js";
 
 const lower = (s) => s?.toLowerCase();
 
@@ -73,7 +74,12 @@ export async function login(req, res) {
     setAuthCookies(res, user);
     return ok(
       res,
-      { id: user.id, fullName: user.fullName, email: user.email },
+      {
+        id: user.id,
+        fullName: user.fullName,
+        email: user.email,
+        avatarUrl: user.avatarUrl || null, // <-- include avatar
+      },
       "Logged in"
     );
   } catch (e) {
@@ -111,6 +117,7 @@ export async function me(req, res) {
       email: user.email,
       emailVerified: !!user.emailVerifiedAt,
       provider: user.provider,
+      avatarUrl: user.avatarUrl || null, // <-- include avatar
     });
   } catch (e) {
     return fail(res, e.message || "Server error", 500);
@@ -159,5 +166,79 @@ export async function resetPassword(req, res) {
     return ok(res, {}, "Password updated successfully");
   } catch (e) {
     return fail(res, e.message || "Server error", 500);
+  }
+}
+
+
+
+export async function updateProfile(req, res) {
+  try {
+    const { fullName, avatarUrl } = req.body;
+    const user = await prisma.user.update({
+      where: { id: req.user.id },
+      data: {
+        ...(fullName ? { fullName } : {}),
+        ...(avatarUrl ? { avatarUrl } : {}),
+      },
+    });
+    return ok(
+      res,
+      {
+        id: user.id,
+        fullName: user.fullName,
+        email: user.email,
+        avatarUrl: user.avatarUrl || null,
+      },
+      "Profile updated"
+    );
+  } catch (e) {
+    return fail(res, e.message || "Server error", 500);
+  }
+}
+
+
+
+// PATCH /auth/profile  (text fields only) -> already exists in your project (optional)
+// NEW: POST /auth/profile/avatar  (file upload)
+export async function uploadAvatar(req, res) {
+  try {
+    if (!req.file) return fail(res, "Avatar file is required", 422);
+
+    // Stable public_id so next uploads replace previous & invalidate cache
+    const folder = `${env.CLOUDINARY_BASE_FOLDER}/avatars`;
+    const publicId = `user_${req.user.id}`;
+
+    const result = await uploadBufferToCloudinary(req.file.buffer, {
+      folder,
+      public_id: publicId,
+      overwrite: true,
+      invalidate: true,
+      unique_filename: false,
+      use_filename: false,
+      // No forced format; delivery can use f_auto,q_auto on frontend
+    });
+
+    const updated = await prisma.user.update({
+      where: { id: req.user.id },
+      data: {
+        avatarUrl: result.secure_url,
+        avatarPublicId: result.public_id, // e.g., xavinex/avatars/user_<id>
+      },
+      select: {
+        id: true,
+        fullName: true,
+        email: true,
+        avatarUrl: true,
+        avatarPublicId: true,
+      },
+    });
+
+    return ok(res, updated, "Avatar updated");
+  } catch (e) {
+    // Multer size/type errors come as Error objects as well
+    const msg = e?.message?.includes("File too large")
+      ? "File too large (max 5MB)"
+      : e.message || "Upload error";
+    return fail(res, msg, 400);
   }
 }

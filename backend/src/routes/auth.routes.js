@@ -161,4 +161,59 @@ r.get(
   }
 );
 
+
+/**
+ * @openapi
+ * /auth/profile:
+ *   patch:
+ *     summary: Update profile (fullName, avatarUrl, avatarPublicId)
+ *     tags: [Auth]
+ *     security: [{ cookieAuth: [] }]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               fullName: { type: string, example: "Ahsan Ali" }
+ *               avatarUrl: { type: string, example: "https://res.cloudinary.com/xxx/image/upload/v1725/.../user_123.jpg" }
+ *               avatarPublicId: { type: string, example: "xavinex/avatars/user_123" }
+ *     responses:
+ *       200: { description: Updated }
+ *       401: { description: Unauthorized }
+ */
+r.patch(
+  "/profile",
+  requireAuth,
+  validate(profileUpdateSchema),
+  Auth.updateProfile
+);
+ 
+/**
+ * @openapi
+ * /auth/profile/avatar:
+ *   post:
+ *     summary: Upload & set profile avatar (server-side upload to Cloudinary)
+ *     tags: [Auth]
+ *     security: [{ cookieAuth: [] }]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         multipart/form-data:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               avatar:
+ *                 type: string
+ *                 format: binary
+ *                 description: Image file (jpeg/png/webp), max 5MB
+ *     responses:
+ *       200: { description: Avatar updated }
+ *       401: { description: Unauthorized }
+ *       422: { description: Validation error }
+ */
+r.post("/profile/avatar", requireAuth, uploadAvatarFile, Auth.uploadAvatar);
+
+
 export default r;
