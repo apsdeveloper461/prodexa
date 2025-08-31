@@ -2,6 +2,7 @@
 import React from 'react'
 import { Button } from '../ui/button';
 import { Loader2 } from 'lucide-react';
+import { redirect } from 'next/navigation';
 // import auth from '@/lib/integration-services/auth';
 
 export default function SocialAuth() {
@@ -11,8 +12,8 @@ export default function SocialAuth() {
   const googleLogin=async()=>{
     setIsGoogleLoading(true);
     try {
-      // const result = await auth.loginWithGoogle();
-      // console.log("🅰️Google login result: ", result);
+
+      window.location.href=(`${process.env.NEXT_PUBLIC_API_URL}/auth/google`);
     } catch (error) {
       console.error("Error logging in with Google: ", error);
     } finally {
@@ -23,8 +24,8 @@ export default function SocialAuth() {
   const githubLogin=async()=>{
     setIsGitHubLoading(true);
     try {
-      // const result = await auth.loginWithGitHub();
-      // console.log("🅰️GitHub login result: ", result);
+      console.log(process.env.NEXT_PUBLIC_API_URL)
+      window.location.href=(`${process.env.NEXT_PUBLIC_API_URL}/auth/github`);
     } catch (error) {
       console.error("Error logging in with GitHub: ", error);
     } finally {
