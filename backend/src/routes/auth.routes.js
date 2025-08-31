@@ -137,12 +137,12 @@ r.get(
   "/google/callback",
   passport.authenticate("google", {
     session: false,
-    failureRedirect: `${env.FRONTEND_URL}/auth/failure`,
+    failureRedirect: `${env.FRONTEND_URL}/auth/status/failure`,
   }),
   (req, res) => {
     import("../utils/jwt.js").then(({ setAuthCookies }) => {
       setAuthCookies(res, req.user);
-      res.redirect(`${env.FRONTEND_URL}/auth/success`);
+      res.redirect(`${env.FRONTEND_URL}/auth/status/success`);
     });
   }
 );
@@ -153,12 +153,12 @@ r.get(
   "/github/callback",
   passport.authenticate("github", {
     session: false,
-    failureRedirect: `${env.FRONTEND_URL}/auth/failure`,
+    failureRedirect: `${env.FRONTEND_URL}/auth/status/failure`,
   }),
   (req, res) => {
     import("../utils/jwt.js").then(({ setAuthCookies }) => {
       setAuthCookies(res, req.user);
-      res.redirect(`${env.FRONTEND_URL}/auth/success`);
+      res.redirect(`${env.FRONTEND_URL}/auth/status/success`);
     });
   }
 );

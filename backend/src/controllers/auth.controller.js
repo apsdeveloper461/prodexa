@@ -101,7 +101,7 @@ export async function verifyEmail(req, res) {
     });
 
     setAuthCookies(res, user);
-    return res.redirect(`${env.FRONTEND_URL}/auth/verified`);
+    return res.redirect(`${env.FRONTEND_URL}/auth/status/verified`);
   } catch (e) {
     return fail(res, e.message || "Server error", 500);
   }
