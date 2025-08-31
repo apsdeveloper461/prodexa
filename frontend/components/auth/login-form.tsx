@@ -10,7 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema } from "@/validators/loginSchema";
 import { z } from "zod";
 import SocialAuth from "./social-auth";
-import { Loader2 } from "lucide-react";
+import { Loader2, User } from "lucide-react";
 import Link from "next/link";
 import SMLOGO from "../ui/sm-logo";
 import { Auth } from "@/lib/integration-services/auth";

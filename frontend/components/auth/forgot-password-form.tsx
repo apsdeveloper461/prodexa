@@ -114,7 +114,7 @@ export default function ForgotPasswordForm() {
               </motion.div>
               <div className="text-center text-sm">
                 Remembered your password?{" "}
-                <Link href="/login" className="underline underline-offset-4">
+                <Link href="/auth/login" className="underline underline-offset-4">
                   Login
                 </Link>
               </div>
