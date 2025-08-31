@@ -6,14 +6,17 @@ const options = {
   definition: {
     openapi: "3.0.3",
     info: {
-      title: "Module 01 Auth API",
+      title: "Prodexa API",
       version: "1.0.0",
-      description: "Prodexa endpoints ."
     },
     servers: [{ url: `${env.APP_URL}/api` }],
     components: {
       securitySchemes: {
-        cookieAuth: { type: "apiKey", in: "cookie", name: env.COOKIE_ACCESS || "accessToken" }
+        cookieAuth: {
+          type: "apiKey",
+          in: "cookie",
+          name: env.COOKIE_ACCESS || "accessToken",
+        },
       },
       schemas: {
         RegisterInput: {
@@ -21,35 +24,47 @@ const options = {
           required: ["fullName", "email", "password"],
           properties: {
             fullName: { type: "string", example: "Ahsan Ali" },
-            email: { type: "string", format: "email", example: "ahsan@example.com" },
-            password: { type: "string", example: "Secret123" }
-          }
+            email: {
+              type: "string",
+              format: "email",
+              example: "ahsan@example.com",
+            },
+            password: { type: "string", example: "Secret123" },
+          },
         },
         LoginInput: {
           type: "object",
           required: ["email", "password"],
           properties: {
-            email: { type: "string", format: "email", example: "ahsan@example.com" },
-            password: { type: "string", example: "Secret123" }
-          }
+            email: {
+              type: "string",
+              format: "email",
+              example: "ahsan@example.com",
+            },
+            password: { type: "string", example: "Secret123" },
+          },
         },
         ForgotInput: {
           type: "object",
           required: ["email"],
           properties: {
-            email: { type: "string", format: "email", example: "ahsan@example.com" }
-          }
+            email: {
+              type: "string",
+              format: "email",
+              example: "ahsan@example.com",
+            },
+          },
         },
         ResetInput: {
           type: "object",
           required: ["token", "newPassword"],
           properties: {
             token: { type: "string" },
-            newPassword: { type: "string", example: "NewSecret123" }
-          }
-        }
-      }
-    }
+            newPassword: { type: "string", example: "NewSecret123" },
+          },
+        },
+      },
+    },
   },
   apis: ["./src/routes/*.js"],
 };

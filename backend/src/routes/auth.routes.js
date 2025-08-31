@@ -7,9 +7,11 @@ import {
   loginSchema,
   forgotSchema,
   resetSchema,
+  profileUpdateSchema,
 } from "../validations/auth.yup.js";
 import * as Auth from "../controllers/auth.controller.js";
 import { env } from "../config/env.js";
+import { uploadAvatarFile } from "../middlewares/upload.js";
 
 const r = Router();
 
