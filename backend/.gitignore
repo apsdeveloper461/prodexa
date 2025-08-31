@@ -1,0 +1,57 @@
+# === Node & dependencies ===
+node_modules/
+.pnpm-store/
+.yarn/
+.pnp.*
+# keep lockfiles committed (recommended)
+# !package-lock.json
+# !pnpm-lock.yaml
+# !yarn.lock
+
+# === Logs & diagnostics ===
+logs/
+*.log
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# === Runtime & cache ===
+pids/
+*.pid
+*.pid.lock
+*.seed
+.cache/
+.eslintcache
+*.tsbuildinfo
+
+# === Builds & coverage ===
+dist/
+build/
+coverage/
+.nyc_output/
+
+# === Environment files ===
+.env
+.env.*
+!.env.example    # keep example env in repo
+
+# === Editors / OS ===
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# === Prisma ===
+# (Postgres uses server DB, but ignore SQLite files if ever used locally)
+prisma/*.db
+prisma/*.db-journal
+# keep migrations tracked
+!prisma/migrations/**
+
+# === Misc ===
+*.swp
+*.swo
