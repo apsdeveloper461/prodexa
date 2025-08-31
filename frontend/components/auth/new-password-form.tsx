@@ -11,6 +11,9 @@ import Link from "next/link";
 import SMLOGO from "../ui/sm-logo";
 import { Loader2 } from "lucide-react";
 import React from "react";
+import { Auth } from "@/lib/integration-services/auth";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 const schema = z
   .object({
@@ -32,7 +35,7 @@ const schema = z
 
 type FormData = z.infer<typeof schema>;
 
-export default function NewPasswordForm() {
+export default function NewPasswordForm({ token }: { token: string | null }) {
   const {
     register,
     handleSubmit,
@@ -40,13 +43,27 @@ export default function NewPasswordForm() {
   } = useForm<FormData>({
     resolver: zodResolver(schema),
   });
-
+const router=useRouter()
   const [loading, setLoading] = React.useState(false);
   const onSubmit = async (data: FormData) => {
     setLoading(true);
-    // Simulate async request
-    await new Promise((resolve) => setTimeout(resolve, 1200));
-    alert("Password changed!");
+   try {
+     const res = await Auth.resetPassword({
+       token: token ? token : "",
+       newPassword: data.password,
+     });
+     if (res.success) {
+       toast.success(res.message);
+       router.push('/auth/login');
+     } else {
+       toast.error(res.message, {
+         description: res.details?.toString() || "",
+       });
+     }
+     console.log(res);
+   } catch (error) {
+     toast.error("An error occurred while resetting the password.");
+   }
     setLoading(false);
   };
 
@@ -127,7 +144,7 @@ export default function NewPasswordForm() {
               </motion.div>
               <div className="text-center text-sm">
                 Back to{" "}
-                <Link href="/login" className="underline underline-offset-4">
+                <Link href="/auth/login" className="underline underline-offset-4">
                   Login
                 </Link>
               </div>

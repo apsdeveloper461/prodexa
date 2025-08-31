@@ -84,26 +84,9 @@ export class Auth {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
-    if (res.status === 200)
-      return {
-        success: true,
-        message: "Password updated.",
-        status: res.status,
-      };
-    if (res.status === 400)
-      return {
-        success: false,
-        message: "Invalid or expired token.",
-        status: res.status,
-      };
-    if (res.status === 422)
-      return {
-        success: false,
-        message: "Validation error.",
-        details: await res.json(),
-        status: res.status,
-      };
-    return { success: false, message: "Unknown error.", status: res.status };
+   const result = await res.json();
+   console.log(result);
+   return result;
   }
 
   // Static signout
