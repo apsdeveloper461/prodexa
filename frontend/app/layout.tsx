@@ -4,6 +4,7 @@ import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import { ThemeProvider } from "@/components/theme-provider"
 import "./globals.css"
+import { Toaster } from "sonner"
 
 export const metadata: Metadata = {
   title: "Prodexa - Smart Freelancer Productivity Platform",
@@ -36,6 +37,7 @@ html {
         >
           {children}
         </ThemeProvider>
+        <Toaster />
       </body>
     </html>
   );

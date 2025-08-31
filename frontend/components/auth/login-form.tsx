@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useTheme } from "next-themes";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema } from "@/validators/loginSchema";
@@ -14,6 +13,9 @@ import SocialAuth from "./social-auth";
 import { Loader2 } from "lucide-react";
 import Link from "next/link";
 import SMLOGO from "../ui/sm-logo";
+import { Auth } from "@/lib/integration-services/auth";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 // import auth from "@/lib/integration-services/auth";
 
 export function LoginForm({
@@ -27,15 +29,25 @@ export function LoginForm({
     resolver: zodResolver(loginSchema),
     mode: "onTouched",
   });
+  const router=useRouter();
 
   const onSubmit = async (data: z.infer<typeof loginSchema>) => {
     // Simulate API call with loading state
-    // try {
-    //   const res = await auth.loginWithEmail(data.email, data.password);
-    //   console.log("Login successful: ", res);
-    // } catch (error) {
-    //   console.error("Login failed: ", error);
-    // }
+    try {
+      const res = await Auth.login({ email: data.email, password: data.password });
+      toast.success(res.message,{
+        description: res?.details || ""
+      });
+      if (res.success) {
+        console.log("Login successful: ", res);
+        router.push("/dashboard");
+      }
+    } catch (error) {
+      console.error("Login failed: ", error);
+      toast.error("Login failed", {
+        description: "Unknown error."
+      });
+    }
     console.log(data);
   };
 

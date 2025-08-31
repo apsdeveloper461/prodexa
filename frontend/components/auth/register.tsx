@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useTheme } from "next-themes";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,7 +14,8 @@ import SocialAuth from "./social-auth";
 import { Loader2 } from "lucide-react";
 import SMLOGO from "../ui/sm-logo";
 // import auth from "@/lib/integration-services/auth";
-import { useRouter } from "next/navigation";
+import { Auth } from "@/lib/integration-services/auth";
+import { toast } from "sonner";
 
 export function RegisterForm({ className }: React.ComponentProps<"div">) {
   const {
@@ -26,17 +26,32 @@ export function RegisterForm({ className }: React.ComponentProps<"div">) {
     resolver: zodResolver(registerSchema),
     mode: "onTouched",
   });
-  const router=useRouter()
 
   const onSubmit = async (data: z.infer<typeof registerSchema>) => {
     // Simulate API call with loading state
    try {
-    // const res=await auth.registerUser(data.fullName, data.email, data.password);
-    // console.log("Registration successful: ", res);
-    // router.push(`/auth/email-confirmation?email=${data.email}`);
-   } catch (error) {
+    const res=await Auth.registerUser({
+      fullName: data.fullName,
+      email: data.email,
+      password: data.password
+    });
 
-    alert("Registration failed");
+    console.log("Registration successful: ", res);
+    if(!res.success){
+      toast(res.message,{
+        description: res?.details || ""
+      });
+      return;
+    }else{
+      toast(res.message,{
+        description: res?.details || ""
+      });
+      // router.push(`/auth/email-confirmation`);
+    }
+   } catch (error) {
+    toast("Registration failed", {
+      description: "Please try again later."
+    });
     console.error("Registration failed: ", error);
    }
     // console.log(data);

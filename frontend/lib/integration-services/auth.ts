@@ -1,159 +1,342 @@
-// import axios from "axios"; // For making API requests
-// import { signIn, signOut } from "next-auth/react"; // For OAuth login (Google/GitHub)
-// import { useRouter } from "next/router";
+// Auth integration service for backend API
+export class Auth {
+  // Static baseUrl helper
+  private static getBaseUrl(baseUrl?: string) {
+    return baseUrl || process.env.NEXT_PUBLIC_API_URL || "";
+  }
 
-// // Define the base URL for your API
-// const API_BASE_URL =
-//   process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3000/api";
+  // Static registerUser
+  static async registerUser(
+    data: { fullName: string; email: string; password: string },
+    baseUrl?: string
+  ) {
+    const url = `${Auth.getBaseUrl(baseUrl)}/auth/register`;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (res.status === 201)
+      return {
+        success: true,
+        message: "Verification email sent.",
+      };
+    if (res.status === 409)
+      return {
+        success: false,
+        message: "Email already in use.",
+      };
+      const result = await res.json();
+      console.log(result)
+    if (res.status === 422)
+      return {
+        success: false,
+        message: "Validation error.",
+        details: result
+      };
+    return { success: false, message: result.message || "Unknown error." };
+  }
 
-// class AuthService {
-//   // Custom Email/Password Login
-//   async loginWithEmail(email: string, password: string) {
-//     try {
-//       // const response = await axios.post(`/api/auth/o/login`, {
-//       //   email,
-//       //   password,
-//       // });
-//       // console.log("Login response: ", response.data);
-//       // if (response.data?.error) {
-//       //   throw new Error(response.data.error);
-//       // }
+  // Static login
+  static async login(
+    data: { email: string; password: string },
+    baseUrl?: string
+  ) {
+    const url = `${Auth.getBaseUrl(baseUrl)}/auth/login`;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      credentials: "include",
+    });
+    if (res.status === 200)
+      return {
+        success: true,
+        message: "Login successful."
+      };
+    if (res.status === 401)
+      return {
+        success: false,
+        message: "Invalid credentials."
+      };
+    if (res.status === 403)
+      return {
+        success: false,
+        message: "Email not verified. Verification link re-sent."
+      };
+      const result = await res.json();
+      console.log(result);
+    if (res.status === 422)
+      return {
+        success: false,
+        message: "Validation error.",
+        details: result
+      };
+    return { success: false, message: result.message || "Unknown error." };
+  }
 
-//       // Handle NextAuth.js signIn
-//       const res = await signIn("credentials", {
-//         email,
-//         password,
-//         redirect: false,
-//       });
-      
-//       if (res?.error) {
-//         throw new Error(res.error);
-//       }
+  // Static verifyEmail
+  static async verifyEmail(token: string, baseUrl?: string) {
+    const url = `${Auth.getBaseUrl(
+      baseUrl
+    )}/auth/verify-email?token=${encodeURIComponent(token)}`;
+    const res = await fetch(url);
+    if (res.status === 302)
+      return {
+        success: true,
+        message: "Redirecting to verified page.",
+        status: res.status,
+      };
+    if (res.status === 400)
+      return {
+        success: false,
+        message: "Invalid or expired token.",
+        status: res.status,
+      };
+    return { success: false, message: "Unknown error.", status: res.status };
+  }
 
-//       return res;
-//     } catch (error) {
-//       console.error("Error in email login: ", error);
-//       throw new Error("Email login failed. Please try again.");
-//     }
-//   }
+  // Static forgotPassword
+  static async forgotPassword(email: string, baseUrl?: string) {
+    const url = `${Auth.getBaseUrl(baseUrl)}/auth/forgot-password`;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    if (res.status === 200)
+      return {
+        success: true,
+        message: "Password reset email sent.",
+        status: res.status,
+      };
+    if (res.status === 422)
+      return {
+        success: false,
+        message: "Validation error.",
+        details: await res.json(),
+        status: res.status,
+      };
+    return { success: false, message: "Unknown error.", status: res.status };
+  }
 
-//   // Google OAuth Login
-//   async loginWithGoogle() {
-//     try {
-//       const res = await signIn("google", { redirect: false });
-//       if (res?.error) {
-//         throw new Error(res.error);
-//       }
-//       return res;
-//     } catch (error) {
-//       console.error("Google login failed: ", error);
-//       throw new Error("Google login failed. Please try again.");
-//     }
-//   }
+  // Static resetPassword
+  static async resetPassword(
+    data: { token: string; newPassword: string },
+    baseUrl?: string
+  ) {
+    const url = `${Auth.getBaseUrl(baseUrl)}/auth/reset-password`;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (res.status === 200)
+      return {
+        success: true,
+        message: "Password updated.",
+        status: res.status,
+      };
+    if (res.status === 400)
+      return {
+        success: false,
+        message: "Invalid or expired token.",
+        status: res.status,
+      };
+    if (res.status === 422)
+      return {
+        success: false,
+        message: "Validation error.",
+        details: await res.json(),
+        status: res.status,
+      };
+    return { success: false, message: "Unknown error.", status: res.status };
+  }
 
-//   // GitHub OAuth Login
-//   async loginWithGitHub() {
-//     try {
-//       const res = await signIn("github", { redirect: false });
-//       if (res?.error) {
-//         throw new Error(res.error);
-//       }
-//       return res;
-//     } catch (error) {
-//       console.error("GitHub login failed: ", error);
-//       throw new Error("GitHub login failed. Please try again.");
-//     }
-//   }
+  // Static signout
+  static async signout(baseUrl?: string) {
+    const url = `${Auth.getBaseUrl(baseUrl)}/auth/signout`;
+    const res = await fetch(url, {
+      method: "POST",
+      credentials: "include",
+    });
+    if (res.status === 200)
+      return { success: true, message: "Signed out.", status: res.status };
+    return { success: false, message: "Unknown error.", status: res.status };
+  }
 
-//   // User Registration (Email + Password)
-//   async registerUser(fullName: string, email: string, password: string) {
-//     try {
-//       const response = await axios.post(`/api/register`, {
-//         fullName,
-//         email,
-//         password,
-//       });
+  // Static me
+  static async me(baseUrl?: string) {
+    const url = `${Auth.getBaseUrl(baseUrl)}/auth/me`;
+    const res = await fetch(url, {
+      credentials: "include",
+    });
+    if (res.status === 200)
+      return { success: true, user: await res.json(), status: res.status };
+    if (res.status === 401)
+      return { success: false, message: "Unauthorized.", status: res.status };
+    return { success: false, message: "Unknown error.", status: res.status };
+  }
+  private baseUrl: string;
 
-//       if (response.status !== 200) {
-//         throw new Error(response.data.message);
-//       }
+  constructor(baseUrl?: string) {
+    this.baseUrl = baseUrl || process.env.NEXT_PUBLIC_API_URL || "";
+  }
 
-//       return response.data;
-//     } catch (error) {
-//       console.error("Registration failed: ", error);
-//       throw new Error("Registration failed. Please try again.");
-//     }
-//   }
+  async registerUser(data: {
+    fullName: string;
+    email: string;
+    password: string;
+  }) {
+    const res = await fetch(`${this.baseUrl}/auth/register`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (res.status === 201)
+      return {
+        success: true,
+        message: "Verification email sent.",
+        status: res.status,
+      };
+    if (res.status === 409)
+      return {
+        success: false,
+        message: "Email already in use.",
+        status: res.status,
+      };
+    if (res.status === 422)
+      return {
+        success: false,
+        message: "Validation error.",
+        details: await res.json(),
+        status: res.status,
+      };
+    return { success: false, message: "Unknown error.", status: res.status };
+  }
 
-//   // Email Verification
-//   async verifyEmail(email: string, code: string) {
-//     try {
-//       const response = await axios.post(`${API_BASE_URL}/auth/verify-email`, {
-//         email,
-//         code,
-//       });
+  async login(data: { email: string; password: string }) {
+    const res = await fetch(`${this.baseUrl}/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      credentials: "include",
+    });
+    if (res.status === 200)
+      return {
+        success: true,
+        message: "Login successful.",
+        status: res.status,
+      };
+    if (res.status === 401)
+      return {
+        success: false,
+        message: "Invalid credentials.",
+        status: res.status,
+      };
+    if (res.status === 403)
+      return {
+        success: false,
+        message: "Email not verified. Verification link re-sent.",
+        status: res.status,
+      };
+    if (res.status === 422)
+      return {
+        success: false,
+        message: "Validation error.",
+        details: await res.json(),
+        status: res.status,
+      };
+    return { success: false, message: "Unknown error.", status: res.status };
+  }
 
-//       if (response.status !== 200) {
-//         throw new Error(response.data.message);
-//       }
+  async verifyEmail(token: string) {
+    const res = await fetch(
+      `${this.baseUrl}/auth/verify-email?token=${encodeURIComponent(token)}`
+    );
+    if (res.status === 302)
+      return {
+        success: true,
+        message: "Redirecting to verified page.",
+        status: res.status,
+      };
+    if (res.status === 400)
+      return {
+        success: false,
+        message: "Invalid or expired token.",
+        status: res.status,
+      };
+    return { success: false, message: "Unknown error.", status: res.status };
+  }
 
-//       return response.data;
-//     } catch (error) {
-//       console.error("Email verification failed: ", error);
-//       throw new Error("Email verification failed. Please try again.");
-//     }
-//   }
+  async forgotPassword(email: string) {
+    const res = await fetch(`${this.baseUrl}/auth/forgot-password`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    if (res.status === 200)
+      return {
+        success: true,
+        message: "Password reset email sent.",
+        status: res.status,
+      };
+    if (res.status === 422)
+      return {
+        success: false,
+        message: "Validation error.",
+        details: await res.json(),
+        status: res.status,
+      };
+    return { success: false, message: "Unknown error.", status: res.status };
+  }
 
-//   // Forgot Password
-//   async forgotPassword(email: string) {
-//     try {
-//       const response = await axios.post(
-//         `${API_BASE_URL}/auth/forgot-password`,
-//         {
-//           email,
-//         }
-//       );
+  async resetPassword(data: { token: string; newPassword: string }) {
+    const res = await fetch(`${this.baseUrl}/auth/reset-password`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (res.status === 200)
+      return {
+        success: true,
+        message: "Password updated.",
+        status: res.status,
+      };
+    if (res.status === 400)
+      return {
+        success: false,
+        message: "Invalid or expired token.",
+        status: res.status,
+      };
+    if (res.status === 422)
+      return {
+        success: false,
+        message: "Validation error.",
+        details: await res.json(),
+        status: res.status,
+      };
+    return { success: false, message: "Unknown error.", status: res.status };
+  }
 
-//       if (response.status !== 200) {
-//         throw new Error(response.data.message);
-//       }
+  async signout() {
+    const res = await fetch(`${this.baseUrl}/auth/signout`, {
+      method: "POST",
+      credentials: "include",
+    });
+    if (res.status === 200)
+      return { success: true, message: "Signed out.", status: res.status };
+    return { success: false, message: "Unknown error.", status: res.status };
+  }
 
-//       return response.data;
-//     } catch (error) {
-//       console.error("Password reset failed: ", error);
-//       throw new Error("Password reset failed. Please try again.");
-//     }
-//   }
-
-//   // Password Reset
-//   async resetPassword(token: string, newPassword: string) {
-//     try {
-//       const response = await axios.post(`${API_BASE_URL}/auth/reset-password`, {
-//         token,
-//         newPassword,
-//       });
-
-//       if (response.status !== 200) {
-//         throw new Error(response.data.message);
-//       }
-
-//       return response.data;
-//     } catch (error) {
-//       console.error("Password reset failed: ", error);
-//       throw new Error("Password reset failed. Please try again.");
-//     }
-//   }
-
-//   // Logout
-//   async logout() {
-//     try {
-//       await signOut({ redirect: false });
-//       return { message: "Logged out successfully." };
-//     } catch (error) {
-//       console.error("Logout failed: ", error);
-//       throw new Error("Logout failed. Please try again.");
-//     }
-//   }
-// }
-
-// export default new AuthService();
+  async me() {
+    const res = await fetch(`${this.baseUrl}/auth/me`, {
+      credentials: "include",
+    });
+    if (res.status === 200)
+      return { success: true, user: await res.json(), status: res.status };
+    if (res.status === 401)
+      return { success: false, message: "Unauthorized.", status: res.status };
+    return { success: false, message: "Unknown error.", status: res.status };
+  }
+}
