@@ -1,21 +1,23 @@
-import type React from "react"
-import type { Metadata } from "next"
-import { GeistSans } from "geist/font/sans"
-import { GeistMono } from "geist/font/mono"
-import { ThemeProvider } from "@/components/theme-provider"
-import "./globals.css"
-import { Toaster } from "sonner"
+import type React from "react";
+import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import { ThemeProvider } from "@/components/theme-provider";
+import { ProjectProvider } from "@/contexts/project-context";
+import "./globals.css";
+import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
   title: "Prodexa - Smart Freelancer Productivity Platform",
-  description: "Automate your freelance workflow with Kanban boards, client portals, and time tracking",
+  description:
+    "Automate your freelance workflow with Kanban boards, client portals, and time tracking",
   generator: "v0.app",
-}
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -35,7 +37,7 @@ html {
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <ProjectProvider>{children}</ProjectProvider>
         </ThemeProvider>
         <Toaster />
       </body>
