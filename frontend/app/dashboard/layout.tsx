@@ -2,7 +2,6 @@
 
 import DashboardHeader from "@/components/dashboard/dashboard-header";
 import DashboardSidebar from "@/components/dashboard/dashboard-sidebar";
-import FloatingTimer from "@/components/dashboard/floating-timer";
 import AnimatedBackground from "@/components/ui/animated-background";
 
 export default function DashboardLayout({
@@ -35,9 +34,6 @@ export default function DashboardLayout({
           </main>
         </div>
       </div>
-
-      {/* Floating Timer Widget */}
-      <FloatingTimer />
     </div>
   );
 }

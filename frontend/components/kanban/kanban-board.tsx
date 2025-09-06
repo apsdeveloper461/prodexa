@@ -82,13 +82,15 @@ export function KanbanBoard({ projectId }: KanbanBoardProps) {
     color: string;
     description?: string;
   }) => (
-    <Card className="glass flex-1 min-w-80">
-      <div className="p-4 border-b border-border">
+    <Card className="glass flex-1 min-w-[280px] md:min-w-[320px]">
+      <div className="p-3 md:p-4 border-b border-border">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <Icon className={`w-5 h-5 ${color}`} />
-            <h3 className="font-semibold">{title}</h3>
-            <Badge variant="secondary">{tasks.length}</Badge>
+            <Icon className={`w-4 h-4 md:w-5 md:h-5 ${color}`} />
+            <h3 className="font-semibold text-sm md:text-base">{title}</h3>
+            <Badge variant="secondary" className="text-xs">
+              {tasks.length}
+            </Badge>
           </div>
           {tasks.length > 0 && (
             <Badge variant="outline" className="text-xs">
@@ -99,15 +101,19 @@ export function KanbanBoard({ projectId }: KanbanBoardProps) {
           )}
         </div>
         {description && (
-          <p className="text-sm text-muted-foreground mt-1">{description}</p>
+          <p className="text-xs md:text-sm text-muted-foreground mt-1">
+            {description}
+          </p>
         )}
       </div>
 
-      <div className="p-4 space-y-3 max-h-96 overflow-y-auto">
+      <div className="p-3 md:p-4 space-y-2 md:space-y-3 max-h-[300px] md:max-h-96 overflow-y-auto scrollbar-thin">
         {tasks.length === 0 ? (
-          <div className="text-center py-8 text-muted-foreground">
-            <Icon className={`w-8 h-8 mx-auto mb-2 opacity-50 ${color}`} />
-            <p className="text-sm">No tasks here</p>
+          <div className="text-center py-6 md:py-8 text-muted-foreground">
+            <Icon
+              className={`w-6 h-6 md:w-8 md:h-8 mx-auto mb-2 opacity-50 ${color}`}
+            />
+            <p className="text-xs md:text-sm">No tasks here</p>
           </div>
         ) : (
           tasks.map((task) => (
@@ -119,24 +125,31 @@ export function KanbanBoard({ projectId }: KanbanBoardProps) {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-6">
       {/* Project Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold" style={{ color: project.color }}>
+          <h1
+            className="text-xl md:text-2xl font-bold"
+            style={{ color: project.color }}
+          >
             {project.name}
           </h1>
-          <p className="text-muted-foreground">{project.description}</p>
+          <p className="text-sm md:text-base text-muted-foreground">
+            {project.description}
+          </p>
         </div>
 
-        <div className="flex items-center space-x-3">
+        <div className="flex flex-wrap items-center gap-2 md:gap-3">
           {project.type === "client" && (
-            <Badge variant="outline">Client: {project.clientName}</Badge>
+            <Badge variant="outline" className="text-xs">
+              Client: {project.clientName}
+            </Badge>
           )}
-          <Badge variant="outline">
+          <Badge variant="outline" className="text-xs">
             {project.completedTasks}/{project.totalTasks} tasks
           </Badge>
-          <Badge variant="outline">
+          <Badge variant="outline" className="text-xs">
             {formatTime(project.totalTime)} logged
           </Badge>
         </div>
@@ -144,19 +157,21 @@ export function KanbanBoard({ projectId }: KanbanBoardProps) {
 
       {/* Active Timer Display */}
       {timerState.isRunning && activeTask && (
-        <Card className="glass p-4 border-2 border-primary">
-          <div className="flex items-center justify-between">
+        <Card className="glass p-3 md:p-4 border-2 border-primary">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex items-center space-x-3">
-              <PlayCircle className="w-6 h-6 text-primary animate-pulse" />
+              <PlayCircle className="w-5 h-5 md:w-6 md:h-6 text-primary animate-pulse" />
               <div>
-                <h3 className="font-medium">Currently Working On</h3>
-                <p className="text-sm text-muted-foreground">
+                <h3 className="font-medium text-sm md:text-base">
+                  Currently Working On
+                </h3>
+                <p className="text-xs md:text-sm text-muted-foreground">
                   {activeTask.title}
                 </p>
               </div>
             </div>
-            <div className="text-right">
-              <div className="text-2xl font-mono font-bold text-primary">
+            <div className="text-left md:text-right">
+              <div className="text-xl md:text-2xl font-mono font-bold text-primary">
                 {formatTimerTime(timerState.elapsedTime)}
               </div>
               <div className="text-xs text-muted-foreground">
@@ -168,36 +183,38 @@ export function KanbanBoard({ projectId }: KanbanBoardProps) {
       )}
 
       {/* Kanban Board */}
-      <div className="flex gap-6 overflow-x-auto pb-4">
+      <div className="flex gap-3 md:gap-6 overflow-x-auto pb-4">
         {/* Backlog Column */}
-        <Card className="glass flex-1 min-w-80">
-          <div className="p-4 border-b border-border">
+        <Card className="glass flex-1 min-w-[280px] md:min-w-[320px]">
+          <div className="p-3 md:p-4 border-b border-border">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <FolderOpen className="w-5 h-5 text-gray-600" />
-                <h3 className="font-semibold">Backlog</h3>
-                <Badge variant="secondary">{project.modules.length}</Badge>
+                <FolderOpen className="w-4 h-4 md:w-5 md:h-5 text-gray-600" />
+                <h3 className="font-semibold text-sm md:text-base">Backlog</h3>
+                <Badge variant="secondary" className="text-xs">
+                  {project.modules.length}
+                </Badge>
               </div>
               <CreateModuleModal projectId={projectId}>
-                <Button size="sm" variant="outline">
-                  <Plus className="w-4 h-4 mr-2" />
-                  Module
+                <Button size="sm" variant="outline" className="text-xs">
+                  <Plus className="w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2" />
+                  <span className="hidden md:inline">Module</span>
                 </Button>
               </CreateModuleModal>
             </div>
-            <p className="text-sm text-muted-foreground mt-1">
+            <p className="text-xs md:text-sm text-muted-foreground mt-1">
               Organize tasks by modules
             </p>
           </div>
 
-          <div className="p-4 space-y-3 max-h-96 overflow-y-auto">
+          <div className="p-3 md:p-4 space-y-2 md:space-y-3 max-h-[300px] md:max-h-96 overflow-y-auto scrollbar-thin">
             {project.modules.length === 0 ? (
-              <div className="text-center py-8 text-muted-foreground">
-                <FolderOpen className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                <p className="text-sm">No modules yet</p>
+              <div className="text-center py-6 md:py-8 text-muted-foreground">
+                <FolderOpen className="w-6 h-6 md:w-8 md:h-8 mx-auto mb-2 opacity-50" />
+                <p className="text-xs md:text-sm">No modules yet</p>
                 <CreateModuleModal projectId={projectId}>
-                  <Button size="sm" variant="outline" className="mt-2">
-                    <Plus className="w-4 h-4 mr-2" />
+                  <Button size="sm" variant="outline" className="mt-2 text-xs">
+                    <Plus className="w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2" />
                     Create First Module
                   </Button>
                 </CreateModuleModal>
@@ -248,43 +265,55 @@ export function KanbanBoard({ projectId }: KanbanBoardProps) {
       </div>
 
       {/* Project Statistics */}
-      <div className="grid grid-cols-4 gap-4">
-        <Card className="glass p-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+        <Card className="glass p-3 md:p-4">
           <div className="flex items-center space-x-2">
-            <FolderOpen className="w-5 h-5 text-gray-600" />
+            <FolderOpen className="w-4 h-4 md:w-5 md:h-5 text-gray-600" />
             <div>
-              <p className="text-sm text-muted-foreground">Modules</p>
-              <p className="text-2xl font-bold">{project.modules.length}</p>
+              <p className="text-xs md:text-sm text-muted-foreground">
+                Modules
+              </p>
+              <p className="text-lg md:text-2xl font-bold">
+                {project.modules.length}
+              </p>
             </div>
           </div>
         </Card>
 
-        <Card className="glass p-4">
+        <Card className="glass p-3 md:p-4">
           <div className="flex items-center space-x-2">
-            <Calendar className="w-5 h-5 text-blue-600" />
+            <Calendar className="w-4 h-4 md:w-5 md:h-5 text-blue-600" />
             <div>
-              <p className="text-sm text-muted-foreground">Today</p>
-              <p className="text-2xl font-bold">{todayTasks.length}</p>
+              <p className="text-xs md:text-sm text-muted-foreground">Today</p>
+              <p className="text-lg md:text-2xl font-bold">
+                {todayTasks.length}
+              </p>
             </div>
           </div>
         </Card>
 
-        <Card className="glass p-4">
+        <Card className="glass p-3 md:p-4">
           <div className="flex items-center space-x-2">
-            <CheckCircle className="w-5 h-5 text-green-600" />
+            <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-green-600" />
             <div>
-              <p className="text-sm text-muted-foreground">Completed</p>
-              <p className="text-2xl font-bold">{completedTasks.length}</p>
+              <p className="text-xs md:text-sm text-muted-foreground">
+                Completed
+              </p>
+              <p className="text-lg md:text-2xl font-bold">
+                {completedTasks.length}
+              </p>
             </div>
           </div>
         </Card>
 
-        <Card className="glass p-4">
+        <Card className="glass p-3 md:p-4">
           <div className="flex items-center space-x-2">
-            <Clock className="w-5 h-5 text-primary" />
+            <Clock className="w-4 h-4 md:w-5 md:h-5 text-primary" />
             <div>
-              <p className="text-sm text-muted-foreground">Time Logged</p>
-              <p className="text-2xl font-bold">
+              <p className="text-xs md:text-sm text-muted-foreground">
+                Time Logged
+              </p>
+              <p className="text-lg md:text-2xl font-bold">
                 {formatTime(project.totalTime)}
               </p>
             </div>

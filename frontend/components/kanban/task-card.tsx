@@ -169,12 +169,12 @@ export function TaskCard({ task, showMoveActions = true }: TaskCardProps) {
 
   return (
     <Card
-      className={`p-4 transition-all duration-200 hover:shadow-md ${
+      className={`p-3 md:p-4 transition-all duration-200 hover:shadow-md ${
         task.isActive ? "ring-2 ring-primary" : ""
       } ${isOverCurrentTime ? "ring-2 ring-red-500" : ""}`}
     >
-      <div className="flex items-start justify-between">
-        <div className="flex-1 space-y-2">
+      <div className="flex items-start justify-between gap-2">
+        <div className="flex-1 space-y-2 min-w-0">
           {/* Title and Status */}
           <div className="flex items-center space-x-2">
             {isEditing ? (
@@ -183,12 +183,12 @@ export function TaskCard({ task, showMoveActions = true }: TaskCardProps) {
                 onChange={(e) => setEditTitle(e.target.value)}
                 onBlur={handleSaveEdit}
                 onKeyDown={handleKeyPress}
-                className="flex-1 bg-transparent border-b border-primary focus:outline-none font-medium"
+                className="flex-1 bg-transparent border-b border-primary focus:outline-none font-medium text-sm md:text-base"
                 autoFocus
               />
             ) : (
               <h4
-                className={`font-medium ${
+                className={`font-medium text-sm md:text-base leading-tight ${
                   task.status === "completed"
                     ? "line-through text-muted-foreground"
                     : ""
@@ -200,7 +200,7 @@ export function TaskCard({ task, showMoveActions = true }: TaskCardProps) {
 
             <Badge
               variant={getPriorityColor(task.priority)}
-              className="text-xs"
+              className="text-xs flex-shrink-0"
             >
               {task.priority}
             </Badge>
@@ -208,13 +208,15 @@ export function TaskCard({ task, showMoveActions = true }: TaskCardProps) {
 
           {/* Description */}
           {task.description && (
-            <p className="text-sm text-muted-foreground">{task.description}</p>
+            <p className="text-xs md:text-sm text-muted-foreground line-clamp-2">
+              {task.description}
+            </p>
           )}
 
           {/* Time Information */}
-          <div className="flex items-center space-x-4 text-sm">
+          <div className="flex flex-col md:flex-row md:items-center space-y-1 md:space-y-0 md:space-x-4 text-xs md:text-sm">
             <div className="flex items-center space-x-1">
-              <Clock className="w-4 h-4" />
+              <Clock className="w-3 h-3 md:w-4 md:h-4" />
               <span className={isOvertime ? "text-red-500 font-medium" : ""}>
                 {formatTime(task.actualTime)}/{formatTime(task.estimatedTime)}
               </span>
@@ -222,8 +224,10 @@ export function TaskCard({ task, showMoveActions = true }: TaskCardProps) {
 
             {task.scheduledDate && (
               <div className="flex items-center space-x-1 text-muted-foreground">
-                <Calendar className="w-4 h-4" />
-                <span>{new Date(task.scheduledDate).toLocaleDateString()}</span>
+                <Calendar className="w-3 h-3 md:w-4 md:h-4" />
+                <span className="text-xs">
+                  {new Date(task.scheduledDate).toLocaleDateString()}
+                </span>
               </div>
             )}
 
@@ -233,8 +237,10 @@ export function TaskCard({ task, showMoveActions = true }: TaskCardProps) {
                   isOverCurrentTime ? "text-red-500" : "text-blue-600"
                 }`}
               >
-                <Timer className="w-4 h-4" />
-                <span>{formatTimerTime(timerState.elapsedTime)}</span>
+                <Timer className="w-3 h-3 md:w-4 md:h-4" />
+                <span className="text-xs md:text-sm">
+                  {formatTimerTime(timerState.elapsedTime)}
+                </span>
               </div>
             )}
           </div>
@@ -247,7 +253,7 @@ export function TaskCard({ task, showMoveActions = true }: TaskCardProps) {
               {task.status.toUpperCase()}
             </span>
             {task.status === "completed" && task.completedAt && (
-              <span className="text-xs text-muted-foreground">
+              <span className="text-xs text-muted-foreground hidden md:inline">
                 Completed {new Date(task.completedAt).toLocaleDateString()}
               </span>
             )}
@@ -255,19 +261,19 @@ export function TaskCard({ task, showMoveActions = true }: TaskCardProps) {
         </div>
 
         {/* Actions */}
-        <div className="flex items-center space-x-2 ml-4">
+        <div className="flex items-center space-x-1 md:space-x-2 flex-shrink-0">
           {/* Timer Controls */}
           {task.status === "today" && (
             <Button
               variant={isTimerActive ? "destructive" : "default"}
               size="sm"
               onClick={handleTimerToggle}
-              className="w-10 h-10"
+              className="w-8 h-8 md:w-10 md:h-10"
             >
               {isTimerActive ? (
-                <Square className="w-4 h-4" />
+                <Square className="w-3 h-3 md:w-4 md:h-4" />
               ) : (
-                <Play className="w-4 h-4" />
+                <Play className="w-3 h-3 md:w-4 md:h-4" />
               )}
             </Button>
           )}
@@ -275,8 +281,12 @@ export function TaskCard({ task, showMoveActions = true }: TaskCardProps) {
           {/* More actions */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="sm" className="w-10 h-10">
-                <MoreVertical className="w-4 h-4" />
+              <Button
+                variant="ghost"
+                size="sm"
+                className="w-8 h-8 md:w-10 md:h-10"
+              >
+                <MoreVertical className="w-3 h-3 md:w-4 md:h-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
