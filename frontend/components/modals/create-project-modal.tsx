@@ -97,13 +97,13 @@ export function CreateProjectModal({ children }: CreateProjectModalProps) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         {children || (
-          <Button className=" lift">
+          <Button className="glass lift">
             <Plus className="w-4 h-4 mr-2" />
             Create Project
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className=" max-w-2xl">
+      <DialogContent className="glass max-w-2xl">
         <DialogHeader>
           <DialogTitle className="text-xl font-semibold">
             Create New Project

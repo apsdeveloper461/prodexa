@@ -96,11 +96,14 @@ const staggerContainer = {
 
 export default function TimeReportsPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground overflow-hidden">
       <AnimatedBackground />
 
+      <div className="flex h-screen">
+        <DashboardSidebar />
 
         <div className="flex-1 flex flex-col">
+          <DashboardHeader />
 
           <motion.main
             className="flex-1 overflow-auto p-6 space-y-6"
@@ -349,6 +352,7 @@ export default function TimeReportsPage() {
             </div>
           </motion.main>
         </div>
+      </div>
     </div>
   );
 }
