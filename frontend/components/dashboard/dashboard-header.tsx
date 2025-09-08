@@ -28,14 +28,10 @@ import {
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
+import SMLOGO from "../ui/sm-logo";
 
 export default function DashboardHeader() {
-  const { theme } = useTheme();
-  const [logoURL, setLogoURL] = React.useState("/light-logo-sm.png");
-
-  React.useEffect(() => {
-    setLogoURL(theme === "dark" ? "/dark-logo-sm.png" : "/light-logo-sm.png");
-  }, [theme]);
+ 
 
   return (
     <motion.header
@@ -46,9 +42,9 @@ export default function DashboardHeader() {
     >
       <div className="flex items-center justify-between">
         {/* Left Side - Logo and Search */}
-        <div className="flex items-center space-x-6">
+        <div className="flex items-center pt-2 space-x-6">
           <Link href="/" className="flex items-center space-x-2">
-            <img src={logoURL} alt="Prodexa" className="w-24 h-auto" />
+            <SMLOGO/>
           </Link>
 
           {/* Search Bar */}
